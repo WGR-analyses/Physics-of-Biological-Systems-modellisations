@@ -1,0 +1,358 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- saved from url=(0065)file:///C:/Users/gross/Desktop/html/Assigment_5_code_mathlab.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>Assigment_5_code_mathlab</title><meta name="generator" content="MATLAB 9.9"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2022-06-05"><meta name="DC.source" content="Assigment_5_code_mathlab.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><pre class="codeinput"><span class="keyword">function</span> Two_dosage_states_model2
+
+close <span class="string">all</span>
+fig_model                   = figure(<span class="string">'Color'</span>, [240 250 240]/255);
+fig_model.UserData.Axis     = axes(<span class="string">'Parent'</span>, fig_model, <span class="string">'Units'</span>, <span class="string">'normalized'</span>, <span class="string">'Position'</span>, [0.1 0.1 0.4 0.8], <span class="string">'YScale'</span>, <span class="string">'log'</span>);
+fig_model.UserData.Axis.XLabel.String = <span class="string">'Number of generations'</span>;
+fig_model.UserData.Popup    = uicontrol(fig_model, <span class="string">'Style'</span>, <span class="string">'popupmenu'</span>, <span class="string">'String'</span>, <span class="keyword">...</span>
+                                {<span class="string">'log(number of cells)'</span>,<span class="string">'fraction high state'</span>}, <span class="string">'Units'</span>, <span class="string">'normalized'</span>, <span class="keyword">...</span>
+                                <span class="string">'Position'</span>, [0.1 0.92 0.2 0.05], <span class="string">'Callback'</span>, @callback_Popup);
+fig_model.UserData.exp_tab_g = uitabgroup(fig_model, <span class="string">'Units'</span>, <span class="string">'normalized'</span>, <span class="string">'Position'</span>, [0.52 0.68 0.4 0.3]);
+fig_model.UserData.exp_tab1 = uitab(fig_model.UserData.exp_tab_g, <span class="string">'Title'</span>, <span class="string">'Probabilities'</span>);
+fig_model.UserData.exp_tab2 = uitab(fig_model.UserData.exp_tab_g, <span class="string">'Title'</span>, <span class="string">'mu / V'</span>);
+
+parameters                  = {<span class="string">'Fr'</span>; <span class="string">'Fh'</span>; <span class="string">'V'</span>; <span class="string">'mu'</span>; <span class="string">'k'</span>; <span class="string">'d'</span>; <span class="string">'N'</span>; <span class="string">'f0'</span>};
+par_text                    = {{<span class="string">'Prob. ratio'</span>; <span class="string">'F_l/F_h'</span>}; {<span class="string">'Prob. low to'</span>; <span class="string">'low F_h'</span>}; {<span class="string">'Noise'</span>; <span class="string">'V'</span>}; <span class="keyword">...</span>
+                                {<span class="string">'Mean expression'</span>; <span class="string">'mu  (rel. to c)'</span>}; {<span class="string">'Cooperativity'</span>; <span class="string">'k'</span>}; <span class="string">'d'</span>; {<span class="string">'Starting'</span>; <span class="string">'population size'</span>}; <span class="keyword">...</span>
+                                {<span class="string">'Starting fraction'</span>; <span class="string">'high state'</span>}};
+par_styles                  = {<span class="string">'slider'</span>; <span class="string">'slider'</span>; <span class="string">'slider'</span>; <span class="string">'edit'</span>; <span class="string">'edit'</span>; <span class="string">'slider'</span>; <span class="string">'edit'</span>; <span class="string">'slider'</span>};
+default_values              = [0.4; 0.8; 0.5; 0.5; 1; 1; 100; 0.5];
+parents                     = {fig_model.UserData.exp_tab1; fig_model.UserData.exp_tab1; fig_model.UserData.exp_tab2; <span class="keyword">...</span>
+                                fig_model.UserData.exp_tab2; fig_model; fig_model; fig_model; fig_model};
+positions1                  = [[0.1 * ones(4, 1); 0.55 * ones(4, 1)] [0.6; 0.2; 0.6; 0.2; linspace(0.55, 0.2, 4)'] <span class="keyword">...</span>
+                                [0.35 * ones(4, 1); 0.15 * ones(4, 1)] [0.3 * ones(4, 1); 0.08 * ones(4, 1)]];
+positions2                  = positions1;
+positions2(:, 1)            = positions2(:, 1) + [0.35 * ones(4, 1); 0.15 * ones(4, 1)];
+positions3                  = positions2;
+positions3(:, 1)            = positions2(:, 1) + [0.4 * ones(4, 1); 0.17 * ones(4, 1)];
+positions3(:, 3)            = [0.15 * ones(4, 1); 0.06 * ones(4, 1)];
+
+<span class="keyword">for</span> p = 1 : numel(parameters)
+    fig_model.UserData.(strcat(parameters{p}, <span class="string">'_txt'</span>))  = uicontrol(parents{p}, <span class="string">'Units'</span>, <span class="string">'normalized'</span>, <span class="string">'Style'</span>, <span class="string">'text'</span>, <span class="keyword">...</span>
+                                <span class="string">'Position'</span>, positions1(p, :), <span class="string">'String'</span>, par_text{p});
+    fig_model.UserData.(strcat(parameters{p}, <span class="string">'_btn'</span>))  = uicontrol(parents{p}, <span class="string">'Units'</span>, <span class="string">'normalized'</span>, <span class="string">'Style'</span>, par_styles{p}, <span class="keyword">...</span>
+                               <span class="string">'Position'</span>, positions2(p, :), <span class="string">'String'</span>, default_values(p), <span class="keyword">...</span>
+                               <span class="string">'Value'</span>, default_values(p), <span class="string">'Callback'</span>, @callback_new_value);
+    <span class="keyword">if</span> strcmp(par_styles{p}, <span class="string">'slider'</span>)
+        fig_model.UserData.(strcat(parameters{p}, <span class="string">'_txt2'</span>)) = uicontrol(parents{p}, <span class="string">'Units'</span>, <span class="string">'normalized'</span>, <span class="string">'Style'</span>, <span class="string">'text'</span>, <span class="keyword">...</span>
+                                <span class="string">'Position'</span>, positions3(p, :), <span class="string">'String'</span>, num2str(fig_model.UserData.(strcat(parameters{p}, <span class="string">'_btn'</span>)).Value, 3));
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+fig_model.UserData.d_btn.Max = 2;
+
+calculations()
+callback_Popup(fig_model.UserData.Popup)
+
+<span class="keyword">function</span> callback_Popup(f1, ~)
+    <span class="keyword">if</span> f1.Value == 1
+        set(fig_model.UserData.Axis, <span class="string">'YScale'</span>, <span class="string">'log'</span>, <span class="string">'YLim'</span>, [min(fig_model.UserData.l1.YData) max(fig_model.UserData.l1.YData)]);
+        fig_model.UserData.l2.Visible = <span class="string">'off'</span>;
+        fig_model.UserData.l1.Visible = <span class="string">'on'</span>;
+        fig_model.UserData.Axis.YLabel.String = <span class="string">'Population size'</span>;
+    <span class="keyword">else</span>
+        set(fig_model.UserData.Axis, <span class="string">'YScale'</span>, <span class="string">'linear'</span>, <span class="string">'YLim'</span>, [0 1]);
+        fig_model.UserData.l1.Visible = <span class="string">'off'</span>;
+        fig_model.UserData.l2.Visible = <span class="string">'on'</span>;
+        fig_model.UserData.Axis.YLabel.String = <span class="string">'Fraction high state'</span>;
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> callback_new_value(~, ~)
+    calculations()
+    callback_Popup(fig_model.UserData.Popup)
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> calculations()
+
+    fig_model.UserData.k_btn.Value      = str2double(fig_model.UserData.k_btn.String);
+    fig_model.UserData.mu_btn.Value     = str2double(fig_model.UserData.mu_btn.String);
+    fig_model.UserData.N_btn.Value      = str2double(fig_model.UserData.N_btn.String);
+
+    <span class="comment">% Gamma distribution below based on Friedman et al., Phys. rev. lett. 97, 168302 (2006).</span>
+    <span class="keyword">if</span> fig_model.UserData.exp_tab_g.SelectedTab == fig_model.UserData.exp_tab1
+        F_high          = fig_model.UserData.Fh_btn.Value;
+        F_low           = fig_model.UserData.Fr_btn.Value * F_high;
+        [mu, V]         = find_mu_V(F_low, F_high);
+        fig_model.UserData.mu_btn.Value     = mu;
+        fig_model.UserData.V_btn.Value      = V;
+        fig_model.UserData.mu_btn.String    = num2str(mu);
+    <span class="keyword">else</span>
+        V               = fig_model.UserData.V_btn.Value;
+        k_gam           = 1 / V ^ 2;
+        mu              = 1 / fig_model.UserData.mu_btn.Value;
+        F_low           = gammainc(2 * mu / 3 * k_gam, k_gam);
+        F_high          = gammainc(4 * mu / 3 * k_gam, k_gam);
+        fig_model.UserData.Fr_btn.Value     = F_low/F_high;
+        fig_model.UserData.Fh_btn.Value     = F_high;
+    <span class="keyword">end</span>
+
+    fig_model.UserData.Fr_txt2.String   = num2str(fig_model.UserData.Fr_btn.Value, 3);
+    fig_model.UserData.Fh_txt2.String   = num2str(fig_model.UserData.Fh_btn.Value, 3);
+    fig_model.UserData.V_txt2.String    = num2str(fig_model.UserData.V_btn.Value, 3);
+    fig_model.UserData.d_txt2.String    = num2str(fig_model.UserData.d_btn.Value, 3);
+    fig_model.UserData.f0_txt2.String   = num2str(fig_model.UserData.f0_btn.Value, 3);
+
+    d                   = fig_model.UserData.d_btn.Value;
+    k_coop              = fig_model.UserData.k_btn.Value;
+    N0                  = fig_model.UserData.N_btn.Value;
+    f0                  = fig_model.UserData.f0_btn.Value;
+    f0                  = [f0; 1 - f0];
+
+    g_high              = d + (2 - d) / (1 + (4 / 3) ^ k_coop);
+    g_low               = d + (2 - d) / (1 + (2 / 3) ^ k_coop);
+
+    M                   = [g_high * (1 - F_low) g_high * (1 - F_high); g_low * F_low g_low * F_high];
+
+    t                   = 0 : 30;
+    ft                  = zeros(2, numel(t));
+    <span class="keyword">for</span> i = 1 : numel(t)
+        ft(:, i)        = M ^ t(i) * N0 * f0;
+    <span class="keyword">end</span>
+    cla(fig_model.UserData.Axis)
+    fig_model.UserData.l1 = line(t, sum(ft), <span class="string">'Parent'</span>, fig_model.UserData.Axis);
+    fig_model.UserData.l2 = line(t, ft(1, :) ./ sum(ft), <span class="string">'Parent'</span>, fig_model.UserData.Axis);
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> [mu, V] = find_mu_V(F_low, F_high)
+    e                       = 1;
+    e_previous              = 2;
+    i                       = 1;
+    mu_test                 = linspace(1e-5, 10, 11)';
+    V_test                  = linspace(1e-5, 1, 11)';
+    obj_function            = @(mu, V) (F_low - gammainc(2 * mu / (3 * V ^2), 1 / V ^ 2)) ^2 + <span class="keyword">...</span>
+                                (F_high - gammainc(4 * mu / (3 * V ^2), 1 / V ^ 2)) ^2;
+    <span class="keyword">while</span> e &gt; 1e-6 &amp;&amp; i &lt; 1e3 &amp;&amp; (e_previous - e) &gt; 1e-8
+        y_test  = zeros(numel(mu_test), numel(V_test));
+        <span class="keyword">for</span> m = 1 : numel(mu_test)
+            <span class="keyword">for</span> V = 1 : numel(V_test)
+                y_test(m, V) = obj_function(mu_test(m), V_test(V));
+            <span class="keyword">end</span>
+        <span class="keyword">end</span>
+        e_previous          = e;
+        [y_test_m, ind_min_m] = min(y_test);
+        [e,        ind_min_V] = min(y_test_m);
+        ind_min_m           = ind_min_m(ind_min_V);
+        mu_test             = linspace(mu_test(max(1, ind_min_m - 1)), mu_test(min(numel(mu_test), ind_min_m + 1)), numel(mu_test))';
+        V_test              = linspace(V_test(max(1, ind_min_V - 1)),  V_test(min(numel(V_test), ind_min_V + 1)),   numel(V_test))';
+        i                   = i + 1;
+    <span class="keyword">end</span>
+    mu                      = mu_test(ind_min_m);
+    V                       = V_test(ind_min_V);
+<span class="keyword">end</span>
+
+<span class="keyword">end</span>
+</pre><img vspace="5" hspace="5" src="./Assigment 5 code (mathlab)_files/Assigment_5_code_mathlab_01.png" alt=""> <p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB® R2020b</a><br></p></div><!--
+##### SOURCE BEGIN #####
+function Two_dosage_states_model2
+
+close all
+fig_model                   = figure('Color', [240 250 240]/255);
+fig_model.UserData.Axis     = axes('Parent', fig_model, 'Units', 'normalized', 'Position', [0.1 0.1 0.4 0.8], 'YScale', 'log');
+fig_model.UserData.Axis.XLabel.String = 'Number of generations';
+fig_model.UserData.Popup    = uicontrol(fig_model, 'Style', 'popupmenu', 'String', ...
+                                {'log(number of cells)','fraction high state'}, 'Units', 'normalized', ...
+                                'Position', [0.1 0.92 0.2 0.05], 'Callback', @callback_Popup);
+fig_model.UserData.exp_tab_g = uitabgroup(fig_model, 'Units', 'normalized', 'Position', [0.52 0.68 0.4 0.3]);
+fig_model.UserData.exp_tab1 = uitab(fig_model.UserData.exp_tab_g, 'Title', 'Probabilities');
+fig_model.UserData.exp_tab2 = uitab(fig_model.UserData.exp_tab_g, 'Title', 'mu / V');
+
+parameters                  = {'Fr'; 'Fh'; 'V'; 'mu'; 'k'; 'd'; 'N'; 'f0'};
+par_text                    = {{'Prob. ratio'; 'F_l/F_h'}; {'Prob. low to'; 'low F_h'}; {'Noise'; 'V'}; ...
+                                {'Mean expression'; 'mu  (rel. to c)'}; {'Cooperativity'; 'k'}; 'd'; {'Starting'; 'population size'}; ...
+                                {'Starting fraction'; 'high state'}};
+par_styles                  = {'slider'; 'slider'; 'slider'; 'edit'; 'edit'; 'slider'; 'edit'; 'slider'};
+default_values              = [0.4; 0.8; 0.5; 0.5; 1; 1; 100; 0.5];
+parents                     = {fig_model.UserData.exp_tab1; fig_model.UserData.exp_tab1; fig_model.UserData.exp_tab2; ...
+                                fig_model.UserData.exp_tab2; fig_model; fig_model; fig_model; fig_model};
+positions1                  = [[0.1 * ones(4, 1); 0.55 * ones(4, 1)] [0.6; 0.2; 0.6; 0.2; linspace(0.55, 0.2, 4)'] ...
+                                [0.35 * ones(4, 1); 0.15 * ones(4, 1)] [0.3 * ones(4, 1); 0.08 * ones(4, 1)]];
+positions2                  = positions1;
+positions2(:, 1)            = positions2(:, 1) + [0.35 * ones(4, 1); 0.15 * ones(4, 1)];
+positions3                  = positions2;
+positions3(:, 1)            = positions2(:, 1) + [0.4 * ones(4, 1); 0.17 * ones(4, 1)];
+positions3(:, 3)            = [0.15 * ones(4, 1); 0.06 * ones(4, 1)];
+
+for p = 1 : numel(parameters)
+    fig_model.UserData.(strcat(parameters{p}, '_txt'))  = uicontrol(parents{p}, 'Units', 'normalized', 'Style', 'text', ...
+                                'Position', positions1(p, :), 'String', par_text{p});
+    fig_model.UserData.(strcat(parameters{p}, '_btn'))  = uicontrol(parents{p}, 'Units', 'normalized', 'Style', par_styles{p}, ...
+                               'Position', positions2(p, :), 'String', default_values(p), ...
+                               'Value', default_values(p), 'Callback', @callback_new_value);
+    if strcmp(par_styles{p}, 'slider')
+        fig_model.UserData.(strcat(parameters{p}, '_txt2')) = uicontrol(parents{p}, 'Units', 'normalized', 'Style', 'text', ...
+                                'Position', positions3(p, :), 'String', num2str(fig_model.UserData.(strcat(parameters{p}, '_btn')).Value, 3));
+    end
+end
+fig_model.UserData.d_btn.Max = 2;
+
+calculations()
+callback_Popup(fig_model.UserData.Popup)
+
+function callback_Popup(f1, ~)
+    if f1.Value == 1
+        set(fig_model.UserData.Axis, 'YScale', 'log', 'YLim', [min(fig_model.UserData.l1.YData) max(fig_model.UserData.l1.YData)]);
+        fig_model.UserData.l2.Visible = 'off';
+        fig_model.UserData.l1.Visible = 'on';
+        fig_model.UserData.Axis.YLabel.String = 'Population size';
+    else
+        set(fig_model.UserData.Axis, 'YScale', 'linear', 'YLim', [0 1]);
+        fig_model.UserData.l1.Visible = 'off';
+        fig_model.UserData.l2.Visible = 'on';
+        fig_model.UserData.Axis.YLabel.String = 'Fraction high state';
+    end
+end
+
+function callback_new_value(~, ~)
+    calculations()
+    callback_Popup(fig_model.UserData.Popup)
+end
+
+function calculations()
+    
+    fig_model.UserData.k_btn.Value      = str2double(fig_model.UserData.k_btn.String);
+    fig_model.UserData.mu_btn.Value     = str2double(fig_model.UserData.mu_btn.String);
+    fig_model.UserData.N_btn.Value      = str2double(fig_model.UserData.N_btn.String);
+    
+    % Gamma distribution below based on Friedman et al., Phys. rev. lett. 97, 168302 (2006).
+    if fig_model.UserData.exp_tab_g.SelectedTab == fig_model.UserData.exp_tab1
+        F_high          = fig_model.UserData.Fh_btn.Value;
+        F_low           = fig_model.UserData.Fr_btn.Value * F_high;
+        [mu, V]         = find_mu_V(F_low, F_high);
+        fig_model.UserData.mu_btn.Value     = mu;
+        fig_model.UserData.V_btn.Value      = V;
+        fig_model.UserData.mu_btn.String    = num2str(mu);
+    else
+        V               = fig_model.UserData.V_btn.Value;
+        k_gam           = 1 / V ^ 2;
+        mu              = 1 / fig_model.UserData.mu_btn.Value;
+        F_low           = gammainc(2 * mu / 3 * k_gam, k_gam);
+        F_high          = gammainc(4 * mu / 3 * k_gam, k_gam);
+        fig_model.UserData.Fr_btn.Value     = F_low/F_high;
+        fig_model.UserData.Fh_btn.Value     = F_high;
+    end
+    
+    fig_model.UserData.Fr_txt2.String   = num2str(fig_model.UserData.Fr_btn.Value, 3);
+    fig_model.UserData.Fh_txt2.String   = num2str(fig_model.UserData.Fh_btn.Value, 3);
+    fig_model.UserData.V_txt2.String    = num2str(fig_model.UserData.V_btn.Value, 3);
+    fig_model.UserData.d_txt2.String    = num2str(fig_model.UserData.d_btn.Value, 3);
+    fig_model.UserData.f0_txt2.String   = num2str(fig_model.UserData.f0_btn.Value, 3);
+    
+    d                   = fig_model.UserData.d_btn.Value;
+    k_coop              = fig_model.UserData.k_btn.Value;
+    N0                  = fig_model.UserData.N_btn.Value;
+    f0                  = fig_model.UserData.f0_btn.Value;
+    f0                  = [f0; 1 - f0];
+
+    g_high              = d + (2 - d) / (1 + (4 / 3) ^ k_coop);
+    g_low               = d + (2 - d) / (1 + (2 / 3) ^ k_coop);
+
+    M                   = [g_high * (1 - F_low) g_high * (1 - F_high); g_low * F_low g_low * F_high];
+
+    t                   = 0 : 30;
+    ft                  = zeros(2, numel(t));
+    for i = 1 : numel(t)
+        ft(:, i)        = M ^ t(i) * N0 * f0;
+    end
+    cla(fig_model.UserData.Axis)
+    fig_model.UserData.l1 = line(t, sum(ft), 'Parent', fig_model.UserData.Axis);
+    fig_model.UserData.l2 = line(t, ft(1, :) ./ sum(ft), 'Parent', fig_model.UserData.Axis);
+end
+
+function [mu, V] = find_mu_V(F_low, F_high)
+    e                       = 1;
+    e_previous              = 2;
+    i                       = 1;
+    mu_test                 = linspace(1e-5, 10, 11)';
+    V_test                  = linspace(1e-5, 1, 11)';
+    obj_function            = @(mu, V) (F_low - gammainc(2 * mu / (3 * V ^2), 1 / V ^ 2)) ^2 + ...
+                                (F_high - gammainc(4 * mu / (3 * V ^2), 1 / V ^ 2)) ^2;
+    while e > 1e-6 && i < 1e3 && (e_previous - e) > 1e-8
+        y_test  = zeros(numel(mu_test), numel(V_test));
+        for m = 1 : numel(mu_test)
+            for V = 1 : numel(V_test)
+                y_test(m, V) = obj_function(mu_test(m), V_test(V));
+            end
+        end
+        e_previous          = e;
+        [y_test_m, ind_min_m] = min(y_test);
+        [e,        ind_min_V] = min(y_test_m);
+        ind_min_m           = ind_min_m(ind_min_V);
+        mu_test             = linspace(mu_test(max(1, ind_min_m - 1)), mu_test(min(numel(mu_test), ind_min_m + 1)), numel(mu_test))';
+        V_test              = linspace(V_test(max(1, ind_min_V - 1)),  V_test(min(numel(V_test), ind_min_V + 1)),   numel(V_test))';
+        i                   = i + 1;
+    end
+    mu                      = mu_test(ind_min_m);
+    V                       = V_test(ind_min_V);
+end
+
+end
+##### SOURCE END #####
+--></body></html>
